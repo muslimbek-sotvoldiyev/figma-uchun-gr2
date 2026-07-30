@@ -1,15 +1,36 @@
+import api from "@/api/api"
 import { useState } from "react"
+import { useNavigate } from "react-router-dom"
+import { toast } from "react-toastify"
 
 export default function Login() {
-    const [email, setEmail] = useState("")
+    const rederict = useNavigate()
+    const [username, setUsername] = useState("")
     const [password, setPassword] = useState("")
 
     const handleSubmit = (e) => {
         e.preventDefault()
-        console.log("Email:", email)
+        console.log("Username:", username)
         console.log("Password:", password)
     }
 
+    let newUser = {
+        username: username,
+        password: password
+    }
+    const loginUser = async () => {
+        try {
+            const response = await api.post("/auth/login", newUser)
+            console.log("User added:", response)
+            localStorage.setItem("accesstoken", response.data.accessToken)
+            localStorage.setItem("refreshtoken", response.data.refreshToken)
+            toast.success("user muvaffaqiyatli qo'shildi")
+            rederict("/")
+        } catch (error) {
+            console.error("Error adding user:", error)
+        }
+    }
+    loginUser()
     return (
         <>
             <div className='w-9/12 mx-auto my-5 p-5 bg-gray-200 rounded-lg'>
@@ -17,10 +38,10 @@ export default function Login() {
             </div>
             <form className='w-9/12 mx-auto my-5 p-5 bg-gray-200 rounded-lg' onSubmit={handleSubmit}>
                 <div className='mb-4'>
-                    <label className='block text-gray-700 text-sm font-bold mb-2' htmlFor='email'>
-                        email
+                    <label className='block text-gray-700 text-sm font-bold mb-2' htmlFor='username'>
+                        username
                     </label>
-                    <input  className='shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline' id='email' type='email' placeholder='email' value={email} onChange={(e) => setEmail(e.target.value)} />
+                    <input className='shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline' id='username' type='text' placeholder='username' value={username} onChange={(e) => setUsername(e.target.value)} />
                 </div>
                 <div className='mb-4'>
                     <label className='block text-gray-700 text-sm font-bold mb-2' htmlFor='password'>

@@ -1,6 +1,7 @@
-
-
+import api from "@/api/api"
 import { useState } from "react"
+import { Link } from "react-router-dom"
+import { toast } from "react-toastify"
 
 export default function Register() {
     const [email, setEmail] = useState("")
@@ -14,6 +15,25 @@ export default function Register() {
         console.log("Password:", password)
         console.log("Username:", username)
         console.log("Name:", name)
+
+        let newUser = {
+            email: email,
+            password: password,
+            username: username,
+            name: name
+        }
+
+          const registerUser = async () => {
+      try {
+        const response = await api.post("/auth/register", newUser)
+        console.log("User added:", response.data)
+
+        toast.success("user muvaffaqiyatli qo'shildi")
+      } catch (error) {
+        console.error("Error adding user:", error)
+      }
+    }
+    registerUser()
     }
 
     return (
@@ -51,6 +71,9 @@ export default function Register() {
                         Sign In
                     </button>
                 </div>
+            <div><Link to='/login' className='inline-block text-sm text-blue-500 hover:text-blue-700 text-center'>
+                        Already have an account? Login here
+                    </Link></div>
             </form>
         </>
     )
