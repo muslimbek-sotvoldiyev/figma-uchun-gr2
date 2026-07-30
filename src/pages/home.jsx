@@ -10,11 +10,7 @@ function Home() {
 
   useEffect(() => {
     async function fetchData() {
-      const response = await axios.get("https://user-crud2-production.up.railway.app/users", {
-        headers: {
-          Authorization: `Bearer ${localStorage.getItem("accesstoken")}`,
-        },
-      })
+      const response = await api.get("/users")
       setUsers(response.data)
     }
     fetchData()
@@ -30,11 +26,7 @@ function Home() {
     }
     const addUser = async () => {
       try {
-        const response = await axios.post("https://user-crud2-production.up.railway.app/users", newUser, {
-          headers: {
-            Authorization: `Bearer ${localStorage.getItem("accesstoken")}`,
-          },
-        })
+        const response = await api.post("/users", newUser)
         setUsers([...users, response.data.user])
         setName("")
         setUsername("")
