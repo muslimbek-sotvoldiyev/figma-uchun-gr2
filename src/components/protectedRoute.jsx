@@ -25,7 +25,7 @@ export default function ProtectedRoute() {
                 setUser(response.data)
             } catch (error) {
                 console.error("Auth xatosi:", error.message)
-                // localStorage.removeItem("accesstoken")
+                localStorage.removeItem("accesstoken")
                 setUser(null)
             } finally {
                 setLoading(false)
