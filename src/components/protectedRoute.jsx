@@ -45,3 +45,8 @@ export default function ProtectedRoute() {
 
     return <Outlet />
 }
+
+// git checkout main
+// git pull origin main
+// git checkout ozingiz branchingiz
+// git merge origin main
