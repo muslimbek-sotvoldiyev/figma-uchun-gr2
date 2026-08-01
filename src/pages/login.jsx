@@ -12,25 +12,26 @@ export default function Login() {
         e.preventDefault()
         console.log("Username:", username)
         console.log("Password:", password)
+
+        let newUser = {
+            username: username,
+            password: password
+        }
+        const loginUser = async () => {
+            try {
+                const response = await api.post("/auth/login", newUser)
+                console.log("User added:", response)
+                localStorage.setItem("accesstoken", response.data.accessToken)
+                localStorage.setItem("refreshtoken", response.data.refreshToken)
+                toast.success("user muvaffaqiyatli qo'shildi")
+                rederict("/")
+            } catch (error) {
+                console.error("Error adding user:", error)
+            }
+        }
+        loginUser()
     }
 
-    let newUser = {
-        username: username,
-        password: password
-    }
-    const loginUser = async () => {
-        try {
-            const response = await api.post("/auth/login", newUser)
-            console.log("User added:", response)
-            localStorage.setItem("accesstoken", response.data.accessToken)
-            localStorage.setItem("refreshtoken", response.data.refreshToken)
-            toast.success("user muvaffaqiyatli qo'shildi")
-            rederict("/")
-        } catch (error) {
-            console.error("Error adding user:", error)
-        }
-    }
-    loginUser()
     return (
         <>
             <div className='w-9/12 mx-auto my-5 p-5 bg-gray-200 rounded-lg'>

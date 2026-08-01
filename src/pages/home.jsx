@@ -10,7 +10,11 @@ function Home() {
 
   useEffect(() => {
     async function fetchData() {
-      const response = await api.get("/users")
+      const response = await api.get("/users", {
+        headers: {
+          Authorization: `Bearer ${localStorage.getItem("accesstoken")}`,
+        },
+      })
       setUsers(response.data)
     }
     fetchData()
@@ -26,7 +30,11 @@ function Home() {
     }
     const addUser = async () => {
       try {
-        const response = await api.post("/users", newUser)
+        const response = await api.post("/users", newUser, {
+          headers: {
+            Authorization: `Bearer ${localStorage.getItem("accesstoken")}`,
+          },
+        })
         setUsers([...users, response.data.user])
         setName("")
         setUsername("")
