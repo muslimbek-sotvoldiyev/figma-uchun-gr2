@@ -13,15 +13,8 @@ export default function ProtectedRoute() {
                 setLoading(false)
                 return
             }
-
             try {
-                const response = await api.get("/auth/me",
-                    {
-                        headers: {
-                            Authorization: `Bearer ${token}`,
-                        },
-                    }
-                )
+                const response = await api.get("/auth/me", { headers: { Authorization: `Bearer ${token}` } })
                 setUser(response.data)
             } catch (error) {
                 console.error("Auth xatosi:", error.message)
@@ -40,13 +33,8 @@ export default function ProtectedRoute() {
     }
 
     if (!token || !user) {
-        return <Navigate to="/login" replace />
+        return <Navigate to="/login" />
     }
 
     return <Outlet />
 }
-
-// git checkout main
-// git pull origin main
-// git checkout ozingiz branchingiz
-// git merge origin main
