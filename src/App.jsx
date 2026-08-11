@@ -1,8 +1,10 @@
 import { Route, Routes } from "react-router-dom"
 import Login from "./pages/login"
-import Home from "./pages/home"
 import Register from "./pages/register"
 import ProtectodRoute from "./components/protectedRoute"
+import Home from "./pages/home"
+import Userlist from "./pages/userlist"
+import ProductList from "./pages/productlist"
 
 function App() {
   return (
@@ -14,6 +16,8 @@ function App() {
 
         <Route element={<ProtectodRoute />}>
           <Route path="/" element={<Home />} />
+          <Route path="/users" element={<Userlist />} />
+          <Route path="/products" element={<ProductList />} />
         </Route>
       </Routes>
 

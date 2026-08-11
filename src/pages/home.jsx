@@ -1,148 +1,96 @@
-import { useEffect, useState } from "react"
-import api from "../api/api"
-import { toast, ToastContainer } from "react-toastify"
-import axios from "axios"
+import { useNavigate } from "react-router-dom"
+import { Users, Package, ArrowRight } from "lucide-react"
+
 function Home() {
-  const [users, setUsers] = useState([])
-  const [name, setName] = useState("")
-  const [username, setUsername] = useState("")
-  const [email, setEmail] = useState("")
-  const [userid, setUserid] = useState(null)
-  const [update, setUpdate] = useState(false)
+    const navigate = useNavigate()
 
-  useEffect(() => {
-    async function fetchData() {
-      const response = await api.get("/users", {
-        headers: {
-          Authorization: `Bearer ${localStorage.getItem("accesstoken")}`,
-        },
-      })
-      setUsers(response.data)
-    }
-    fetchData()
-  }, [])
+    return (
+        <div className="min-h-screen bg-slate-950 text-white">
+            <div className="mx-auto max-w-6xl px-6 py-16">
 
-function handleSubmit(event) {
-    event.preventDefault()
-    console.log(name, username, email)
-    
-    const newUser = {
-      name: name,
-      username: username,
-      email: email,
-    }
+                {/* Header */}
+                <div className="mb-12">
+                    <p className="mb-2 text-sm font-medium text-blue-400">
+                        Dashboard
+                    </p>
 
-    const addUser = async () => {
-      try {
-        const token = localStorage.getItem("accesstoken")
-        const config = {
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
-        }
+                    <h1 className="text-4xl font-bold tracking-tight">
+                        Xush kelibsiz 👋
+                    </h1>
 
-        let response
+                    <p className="mt-3 max-w-xl text-slate-400">
+                        Tizimdagi foydalanuvchilar va mahsulotlarni boshqarish
+                        uchun kerakli bo‘limni tanlang.
+                    </p>
+                </div>
 
-        if (!update) {
-          response = await api.post("/users", newUser, config)
-          setUsers([...users, response.data.user])
-          toast.success("User muvaffaqiyatli qo'shildi")
-        } else {
-          response = await api.put(`/users/${userid}`, newUser, config)
-          setUsers(
-            users.map((user) =>
-              user.id === userid ? response.data.user : user
-            )
-          )
-          toast.success("User muvaffaqiyatli yangilandi")
-        }
+                {/* Cards */}
+                <div className="grid gap-6 md:grid-cols-2">
 
-        // Formani tozalash
-        setName("")
-        setUsername("")
-        setEmail("")
-      } catch (error) {
-        console.error("Error saving user:", error)
-        toast.error("Xatolik yuz berdi")
-      }
-    }
+                    {/* Users */}
+                    <button
+                        onClick={() => navigate("/users")}
+                        className="group rounded-2xl border border-slate-800 bg-slate-900 p-7 text-left transition-all duration-300 hover:-translate-y-1 hover:border-blue-500/50 hover:bg-slate-900/80 hover:shadow-2xl hover:shadow-blue-500/10"
+                    >
+                        <div className="flex items-start justify-between">
+                            <div className="flex h-14 w-14 items-center justify-center rounded-xl bg-blue-500/10 text-blue-400">
+                                <Users size={28} />
+                            </div>
 
-    addUser()
-  }
+                            <ArrowRight
+                                size={22}
+                                className="text-slate-600 transition-all group-hover:translate-x-1 group-hover:text-blue-400"
+                            />
+                        </div>
 
-  function DeleteUser(id) {
-    const DeleteUserr = async () => {
-      try {
-        const response = await api.delete(`/users/${id}`, {
-          headers: {
-            Authorization: `Bearer ${localStorage.getItem("accesstoken")}`,
-          },
-        })
-        console.log(response.data);
+                        <h2 className="mt-7 text-2xl font-semibold">
+                            Foydalanuvchilar
+                        </h2>
 
-        setUsers(users.filter((value) => { return value.id != id }))
-        setName("")
-        setUsername("")
-        setEmail("")
-        toast.warning("user muvaffaqiyatli ochirildi")
-      } catch (error) {
-        console.error("Error adding user:", error)
-      }
-    }
-    DeleteUserr()
-  }
+                        <p className="mt-2 text-sm leading-6 text-slate-400">
+                            Tizimdagi barcha foydalanuvchilar ro‘yxatini
+                            ko‘rish va boshqarish.
+                        </p>
 
-  function EditUser(id) {
+                        <div className="mt-6 text-sm font-medium text-blue-400">
+                            Userlar ro‘yxatini ko‘rish →
+                        </div>
+                    </button>
 
+                    {/* Products */}
+                    <button
+                        onClick={() => navigate("/products")}
+                        className="group rounded-2xl border border-slate-800 bg-slate-900 p-7 text-left transition-all duration-300 hover:-translate-y-1 hover:border-purple-500/50 hover:bg-slate-900/80 hover:shadow-2xl hover:shadow-purple-500/10"
+                    >
+                        <div className="flex items-start justify-between">
+                            <div className="flex h-14 w-14 items-center justify-center rounded-xl bg-purple-500/10 text-purple-400">
+                                <Package size={28} />
+                            </div>
 
-    const GetuserByid = async () => {
-      const response = await api.get(`/users/${id}`, {
-        headers: {
-          Authorization: `Bearer ${localStorage.getItem("accesstoken")}`,
-        },
-      })
-      setName(response.data.name)
-      setUsername(response.data.username)
-      setEmail(response.data.email)
-      setUpdate(true)
-      setUserid(id)
-    }
-    GetuserByid()
+                            <ArrowRight
+                                size={22}
+                                className="text-slate-600 transition-all group-hover:translate-x-1 group-hover:text-purple-400"
+                            />
+                        </div>
 
+                        <h2 className="mt-7 text-2xl font-semibold">
+                            Mahsulotlar
+                        </h2>
 
-  }
-  return (
-    <>
+                        <p className="mt-2 text-sm leading-6 text-slate-400">
+                            Barcha mahsulotlarni ko‘rish, qo‘shish va
+                            boshqarish.
+                        </p>
 
-      <div className='w-9/12 mx-auto my-5 p-5 bg-gray-200 rounded-lg'>
-        <form id="addUserForm" onSubmit={handleSubmit}>
-          <input type="text" placeholder="Name" className='border border-gray-300 rounded-md p-2 m-2'
-            value={name} onChange={(e) => setName(e.target.value)} />
-          <input type="text" placeholder="Username" className='border border-gray-300 rounded-md p-2 m-2'
-            value={username} onChange={(e) => setUsername(e.target.value)} />
-          <input type="text" placeholder="Email" className='border border-gray-300 rounded-md p-2 m-2'
-            value={email} onChange={(e) => setEmail(e.target.value)} />
-          <button type="submit" className='bg-blue-500 text-white rounded-md p-2 m-2'>{update ?  "updateUser":"Add User"}</button>
-        </form>
-      </div>
+                        <div className="mt-6 text-sm font-medium text-purple-400">
+                            Productlar ro‘yxatini ko‘rish →
+                        </div>
+                    </button>
 
-      {users.map((value) => (
-        <div key={value.id} className='w-9/12 mx-auto my-5 p-5 bg-gray-200 rounded-lg flex justify-between'>
-          <div>
-            <h1>{value.name}</h1>
-            <h1>{value.username}</h1>
-            <h1>{value.email}</h1>
-          </div>
-          <div className="flex gap-3">
-            <button className="text-red-600" onClick={() => { DeleteUser(value.id) }} >ochirish</button>
-            <button className="text-yellow-600" onClick={() => { EditUser(value.id) }} >tahrirlash</button>
-
-          </div>
+                </div>
+            </div>
         </div>
-      ))}
-      <ToastContainer position="bottom-right" />
-    </>
-  )
+    )
 }
 
 export default Home
