@@ -1,25 +1,14 @@
 import { useEffect, useState } from "react"
 import api from "../api/api"
 import { toast, ToastContainer } from "react-toastify"
+import { useGetUserQuery } from "../lib/service/UserApi"
 function Userlist() {
-  const [users, setUsers] = useState([])
+  const { data: users = [] } = useGetUserQuery()
   const [name, setName] = useState("")
   const [username, setUsername] = useState("")
   const [email, setEmail] = useState("")
   const [userid, setUserid] = useState(null)
   const [update, setUpdate] = useState(false)
-
-  useEffect(() => {
-    async function fetchData() {
-      const response = await api.get("/users", {
-        headers: {
-          Authorization: `Bearer ${localStorage.getItem("accesstoken")}`,
-        },
-      })
-      setUsers(response.data)
-    }
-    fetchData()
-  }, [])
 
   function handleSubmit(event) {
     event.preventDefault()
